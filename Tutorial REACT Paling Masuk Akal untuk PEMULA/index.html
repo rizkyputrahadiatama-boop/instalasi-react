@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Belajar react</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body>
+`   <div id="root"></div>   
+    <script type="text/babel">
+        const container = document.getElementById('root');
+         const root = ReactDOM.createRoot(container);
+         function Header({name}) {
+            return(<h1>belajar react with {name ? name : 'wpu'} Justin</h1>);
+         }
+
+         function HomePage(){
+            const student = ['Ujang', 'Usep', 'Ramlan'];
+            const [likes, setLikes] = React.useState(0);
+            function handlePlus() {
+             if (likes < 10) { 
+                setLikes(likes + 1);
+                }
+            }
+            function handleMinus() {
+                if (likes > 0) {
+                    setLikes(likes -1);
+                }
+            }
+            function handleReset() {
+                if (likes > 0) {
+                    setLikes(0);
+                }
+            }
+
+            return (
+                <>
+                <Header name="Beber" />
+                <ul>
+                    {
+                        student.map((student) => (
+                            <li key={student}>{student}</li>
+                        ))
+                    }
+                    </ul>
+                    <div>
+                        <button onClick={handleMinus} disabled={likes === 0}>-</button>
+                        <span> {likes === 10? 'done' : likes} </span>
+                        <button onClick={handlePlus} disabled={likes === 10}>+</button>
+                        </div>
+                        <br />
+                        <div>
+                            <button onClick={handleReset} disabled={likes === 0}>Reset</button>
+                        </div>
+                </>
+            );
+         }
+      root.render(<HomePage />);
+    </script>
+</body>
+</html>
